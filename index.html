@@ -2,199 +2,341 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA | Smart Shopping</title><style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
-}
+<title>NEXORA - Smart Shopping</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 
-body{
-    background:#090b12;
-    color:white;
-}
+body{background:#090a10;color:white}
 
 header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:22px 8%;
-    background:#111522;
-    position:sticky;
-    top:0;
+background:#121321;
+padding:20px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:10;
+border-bottom:1px solid #29283e
 }
 
-.logo{
-    font-size:27px;
-    font-weight:bold;
-    color:#a78bfa;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    margin-left:20px;
-}
+.logo{font-size:27px;font-weight:bold;color:#a78bfa}
+nav a{color:white;text-decoration:none;margin-left:20px}
 
 .hero{
-    text-align:center;
-    padding:100px 20px;
-    background:linear-gradient(135deg,#15102c,#090b12);
+padding:90px 20px;
+text-align:center;
+background:linear-gradient(130deg,#25144b,#090a10)
 }
 
-.hero h1{
-    font-size:48px;
-    margin-bottom:20px;
-}
-
-.hero h1 span{
-    color:#a78bfa;
-}
-
-.hero p{
-    color:#aaa;
-    margin-bottom:30px;
-}
+.hero h1{font-size:48px;margin-bottom:15px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#ccc;margin-bottom:25px}
 
 .btn{
-    display:inline-block;
-    background:#8b5cf6;
-    color:white;
-    padding:14px 28px;
-    border-radius:8px;
-    text-decoration:none;
+background:#8b5cf6;
+color:white;
+padding:13px 24px;
+border-radius:8px;
+text-decoration:none;
+display:inline-block
 }
 
-.products{
-    padding:60px 8%;
-    text-align:center;
+.section{padding:55px 7%}
+.section h2{font-size:30px;margin-bottom:25px}
+
+.search{
+width:100%;
+padding:15px;
+border-radius:10px;
+border:1px solid #333;
+background:#171827;
+color:white;
+font-size:16px;
+margin-bottom:25px
 }
 
-.products h2{
-    font-size:32px;
-    margin-bottom:35px;
+.filters{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:30px
+}
+
+.filters button{
+padding:10px 17px;
+border:1px solid #45405c;
+background:#171827;
+color:white;
+border-radius:20px;
+cursor:pointer
+}
+
+.filters button.active{
+background:#8b5cf6
 }
 
 .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:25px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:22px
 }
 
 .card{
-    background:#151925;
-    border:1px solid #292d40;
-    padding:20px;
-    border-radius:15px;
-    transition:.3s;
+background:#151624;
+border:1px solid #292a40;
+border-radius:15px;
+padding:15px;
+transition:.3s
 }
 
 .card:hover{
-    transform:translateY(-7px);
-    border-color:#8b5cf6;
+transform:translateY(-6px);
+border-color:#a78bfa
 }
 
 .card img{
-    width:100%;
-    height:170px;
-    object-fit:contain;
-    border-radius:10px;
-    background:#fff;
+width:100%;
+height:180px;
+object-fit:contain;
+background:white;
+border-radius:10px
 }
 
-.card h3{
-    margin:18px 0 10px;
+.card h3{margin:15px 0 8px;font-size:18px}
+.category{color:#a78bfa;font-size:12px}
+.price{font-size:22px;font-weight:bold;margin:12px 0}
+.old{color:#777;text-decoration:line-through;font-size:14px}
+
+.store{
+display:block;
+width:100%;
+padding:10px;
+margin-top:9px;
+border-radius:7px;
+text-align:center;
+text-decoration:none;
+color:white;
+font-size:14px;
+background:#29263d
 }
 
-.card p{
-    color:#aaa;
-    margin-bottom:15px;
-}
+.amazon{background:#b46b16}
+.flipkart{background:#2459a7}
+.meesho{background:#a72d70}
 
-.card a{
-    display:inline-block;
-    background:#8b5cf6;
-    padding:11px 20px;
-    border-radius:7px;
-    color:white;
-    text-decoration:none;
-}
-
-.about{
-    padding:60px 10%;
-    text-align:center;
-    background:#111522;
-}
-
-.about p{
-    color:#aaa;
-    margin-top:15px;
-    line-height:1.7;
+.disclosure{
+background:#171827;
+padding:25px;
+border-radius:12px;
+color:#bbb;
+line-height:1.7;
+margin-top:30px
 }
 
 footer{
-    text-align:center;
-    padding:30px;
-    color:#888;
-    font-size:13px;
+background:#11121e;
+padding:35px 15px;
+text-align:center;
+color:#aaa;
+line-height:2
 }
+
+footer strong{color:#a78bfa}
 
 @media(max-width:600px){
-    .hero h1{font-size:34px;}
-    header{padding:18px 5%;}
-    nav a{margin-left:9px;font-size:13px;}
+.hero h1{font-size:34px}
+header{padding:17px 5%}
+nav a{font-size:12px;margin-left:9px}
+.section{padding:40px 5%}
 }
 </style></head><body><header>
-    <div class="logo">NEXORA.</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#products">Products</a>
-        <a href="#about">About</a>
-    </nav>
+<div class="logo">NEXORA.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Shop</a>
+<a href="#about">About</a>
+</nav>
 </header><section class="hero" id="home">
-    <h1>Upgrade Your <span>Tech Life.</span></h1>
-    <p>Discover trending gadgets and smart accessories.</p>
-    <a href="#products" class="btn">Explore Products →</a>
-</section><section class="products" id="products">
-    <h2>Featured Gadgets</h2><div class="grid">
+<p>WELCOME TO NEXORA</p>
+<h1>Smart Shopping.<br><span>Better Choices.</span></h1>
+<p>Discover gadgets, accessories and trending products.</p>
+<a href="#products" class="btn">Explore Collection →</a>
+</section><section class="section" id="products"><h2>Explore Products ✨</h2><input class="search" id="search"
+placeholder="Search gadgets, headphones, watches...">
 
-    <div class="card">
-        <img src="https://placehold.co/400x250/eeeeee/222222?text=Headphones" alt="Headphones">
-        <h3>Wireless Headphones</h3>
-        <p>Explore audio accessories.</p>
-        <a href="#" target="_blank">View Deal →</a>
-    </div>
+<div class="filters">
+<button class="active" onclick="filter('All',this)">All</button>
+<button onclick="filter('Audio',this)">Audio</button>
+<button onclick="filter('Wearables',this)">Wearables</button>
+<button onclick="filter('Accessories',this)">Accessories</button>
+<button onclick="filter('Gaming',this)">Gaming</button>
+</div><div class="grid" id="grid"></div><div class="disclosure">
+<strong>Affiliate Disclosure</strong><br>
+NEXORA may earn a commission when visitors purchase products through qualifying affiliate links. Prices and availability may change. Always check the final price on the shopping platform.
+</div></section><section class="section" id="about">
+<h2>About NEXORA</h2>
+<p style="color:#aaa;line-height:1.8">
+NEXORA helps shoppers discover useful gadgets and accessories.
+Our goal is to make online shopping simpler through product discovery and price comparisons.
+</p>
+</section><footer>
+<h2 style="color:#a78bfa">NEXORA.</h2>
+<p>Smart Shopping. Better Choices.</p>
+<p>Created with ❤️ by <strong>Nikhil</strong></p>
+<p>© 2026 NEXORA. All Rights Reserved.</p>
+</footer><script>
 
-    <div class="card">
-        <img src="https://placehold.co/400x250/eeeeee/222222?text=Smartwatch" alt="Smartwatch">
-        <h3>Smart Watch</h3>
-        <p>Explore smart wearables.</p>
-        <a href="#" target="_blank">View Deal →</a>
-    </div>
+const products=[
 
-    <div class="card">
-        <img src="https://placehold.co/400x250/eeeeee/222222?text=Earbuds" alt="Earbuds">
-        <h3>Wireless Earbuds</h3>
-        <p>Explore wireless audio.</p>
-        <a href="#" target="_blank">View Deal →</a>
-    </div>
+{
+name:"boAt Airdopes",
+category:"Audio",
+price:1499,
+old:2499,
+image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500",
+},
 
-    <div class="card">
-        <img src="https://placehold.co/400x250/eeeeee/222222?text=Keyboard" alt="Keyboard">
-        <h3>Gaming Keyboard</h3>
-        <p>Explore gaming accessories.</p>
-        <a href="#" target="_blank">View Deal →</a>
-    </div>
+{
+name:"Wireless Headphones",
+category:"Audio",
+price:1799,
+old:2999,
+image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+},
+
+{
+name:"Smart Watch",
+category:"Wearables",
+price:1999,
+old:3499,
+image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+},
+
+{
+name:"Power Bank",
+category:"Accessories",
+price:1299,
+old:1999,
+image:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500",
+},
+
+{
+name:"Gaming Keyboard",
+category:"Gaming",
+price:2499,
+old:3999,
+image:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500",
+},
+
+{
+name:"Gaming Mouse",
+category:"Gaming",
+price:899,
+old:1499,
+image:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=500",
+},
+
+{
+name:"Bluetooth Speaker",
+category:"Audio",
+price:1499,
+old:2499,
+image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",
+},
+
+{
+name:"Laptop Accessories",
+category:"Accessories",
+price:999,
+old:1599,
+image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
+},
+
+{
+name:"Digital Camera",
+category:"Accessories",
+price:5999,
+old:7999,
+image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500",
+},
+
+{
+name:"Wireless Mouse",
+category:"Accessories",
+price:699,
+old:1199,
+image:"https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500",
+},
+
+{
+name:"VR Headset",
+category:"Gaming",
+price:3999,
+old:5999,
+image:"https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=500",
+},
+
+{
+name:"Fitness Watch",
+category:"Wearables",
+price:2499,
+old:3999,
+image:"https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=500",
+}
+
+];
+
+let current="All";
+
+function render(){
+
+let query=document.getElementById("search").value.toLowerCase();
+
+let filtered=products.filter(p=>
+(current==="All" || p.category===current) &&
+p.name.toLowerCase().includes(query)
+);
+
+document.getElementById("grid").innerHTML=
+filtered.map(p=>`
+
+<div class="card">
+
+<img src="${p.image}" alt="${p.name}">
+
+<p class="category">${p.category}</p>
+
+<h3>${p.name}</h3>
+
+<div class="price">
+₹${p.price.toLocaleString("en-IN")}
+<span class="old">₹${p.old.toLocaleString("en-IN")}</span>
+</div>
+
+<a class="store amazon" href="https://www.amazon.in/s?k=${encodeURIComponent(p.name)}" target="_blank">Amazon →</a>
+
+<a class="store flipkart" href="https://www.flipkart.com/search?q=${encodeURIComponent(p.name)}" target="_blank">Flipkart →</a>
+
+<a class="store meesho" href="https://www.meesho.com/search?q=${encodeURIComponent(p.name)}" target="_blank">Meesho →</a>
 
 </div>
 
-</section><section class="about" id="about">
-    <h2>Why NEXORA?</h2>
-    <p>We help you discover useful gadgets and make smarter shopping decisions.</p>
-</section><footer>
-    <p>Affiliate Disclosure: We may earn commissions from qualifying purchases.</p>
-    <br>
-    <p>© 2026 NEXORA. All Rights Reserved.</p>
-</footer></body>
+`).join("");
+
+}
+
+function filter(category,button){
+current=category;
+
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+
+button.classList.add("active");
+render();
+}
+
+document.getElementById("search").addEventListener("input",render);
+
+render();
+
+</script></body>
 </html>
