@@ -3,40 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA | Smart Shopping</title>
+
+<title>NEXORA | Discover More. Shop Smarter.</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
-:root{
- --bg:#090912;
- --card:#151523;
- --purple:#a855f7;
- --pink:#ec4899;
- --text:#fff;
- --muted:#aaa;
-}
-
 body{
- background:var(--bg);
- color:var(--text);
+ background:#090912;
+ color:white;
  font-family:Arial,sans-serif;
 }
 
 header{
+ background:#11111d;
+ padding:18px 6%;
  display:flex;
- justify-content:space-between;
  align-items:center;
- padding:20px 7%;
- background:#10101c;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:15px;
  position:sticky;
  top:0;
- z-index:10;
- border-bottom:1px solid #29293b;
+ z-index:100;
+ border-bottom:1px solid #303044;
 }
 
 .logo{
- font-size:27px;
+ font-size:28px;
  font-weight:900;
  letter-spacing:2px;
  color:#c084fc;
@@ -44,45 +38,49 @@ header{
 
 .logo span{color:white}
 
+nav{
+ display:flex;
+ gap:20px;
+ flex-wrap:wrap;
+}
+
 nav a{
  color:white;
  text-decoration:none;
- margin-left:20px;
  font-size:14px;
 }
 
+nav a:hover{color:#c084fc}
+
 .hero{
- padding:75px 7%;
+ padding:75px 6%;
  text-align:center;
- background:radial-gradient(circle at top,#47206c,#090912 65%);
+ background:radial-gradient(circle at top,#54217a,#090912 65%);
 }
 
-.tag{
+.hero small{
  color:#d8b4fe;
- font-size:13px;
- letter-spacing:3px;
+ letter-spacing:4px;
 }
 
 .hero h1{
- font-size:clamp(35px,6vw,65px);
+ font-size:clamp(38px,7vw,70px);
  margin:20px 0;
 }
 
-.hero h1 span{
- color:#c084fc;
-}
+.hero h1 span{color:#c084fc}
 
 .hero p{
  color:#ccc;
+ line-height:1.7;
  max-width:600px;
  margin:auto;
- line-height:1.7;
 }
 
 .search{
- margin:30px auto 0;
- max-width:550px;
+ max-width:600px;
  display:flex;
+ margin:30px auto 0;
  background:white;
  border-radius:40px;
  overflow:hidden;
@@ -90,195 +88,221 @@ nav a{
 
 .search input{
  flex:1;
- border:none;
- outline:none;
  padding:16px 20px;
- font-size:15px;
+ border:0;
+ outline:0;
  min-width:0;
+ font-size:15px;
 }
 
 .search button{
  background:#9333ea;
- border:none;
  color:white;
+ border:0;
  padding:0 25px;
  cursor:pointer;
 }
 
-.section{
- padding:45px 7%;
+.stats{
+ display:flex;
+ justify-content:center;
+ gap:45px;
+ flex-wrap:wrap;
+ padding:25px 10px;
+ background:#11111d;
 }
 
-.section-title{
+.stats div{text-align:center}
+.stats strong{
+ display:block;
+ font-size:25px;
+ color:#c084fc;
+}
+.stats small{color:#aaa}
+
+.section{padding:45px 6%}
+
+.heading{
  display:flex;
  justify-content:space-between;
  align-items:center;
+ gap:15px;
  margin-bottom:25px;
+ flex-wrap:wrap;
 }
 
-.section-title h2{
- font-size:27px;
-}
-
-.section-title span{
- color:#c084fc;
- font-size:13px;
-}
+.heading h2{font-size:26px}
+.heading span{color:#c084fc;font-size:13px}
 
 .categories{
  display:flex;
- gap:12px;
  flex-wrap:wrap;
- margin-bottom:30px;
+ gap:10px;
+ margin-bottom:28px;
 }
 
 .cat{
- border:1px solid #39394d;
- padding:11px 20px;
+ background:#171727;
+ color:white;
+ border:1px solid #35354c;
  border-radius:30px;
- color:#ddd;
- background:#151523;
+ padding:11px 17px;
  cursor:pointer;
 }
 
-.cat.active,.cat:hover{
+.cat:hover,.cat.active{
  background:#9333ea;
  border-color:#9333ea;
- color:white;
 }
 
 .products{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:22px;
+ grid-template-columns:repeat(auto-fill,minmax(205px,1fr));
+ gap:20px;
 }
 
 .product{
- background:var(--card);
- border:1px solid #29293b;
- border-radius:17px;
+ background:#171725;
+ border:1px solid #303044;
+ border-radius:16px;
  overflow:hidden;
- transition:.3s;
+ transition:.25s;
 }
 
 .product:hover{
- transform:translateY(-7px);
+ transform:translateY(-5px);
  border-color:#a855f7;
 }
 
 .product img{
  width:100%;
- height:200px;
+ height:185px;
  object-fit:cover;
- background:#222;
+ background:#252535;
 }
 
-.product-info{padding:17px}
+.info{padding:15px}
 
 .badge{
  display:inline-block;
+ background:#462265;
  color:#e9d5ff;
- background:#42205f;
- padding:5px 10px;
+ padding:5px 9px;
+ font-size:10px;
  border-radius:20px;
- font-size:11px;
  margin-bottom:10px;
 }
 
-.product h3{
- font-size:17px;
- margin-bottom:10px;
+.info h3{
+ font-size:16px;
+ margin-bottom:9px;
 }
 
-.product p{
+.info p{
  color:#aaa;
- font-size:13px;
+ font-size:12px;
  line-height:1.5;
- min-height:38px;
+ min-height:35px;
 }
 
 .price{
- margin:14px 0;
- font-size:21px;
+ color:#c084fc;
  font-weight:bold;
-}
-
-.price small{
- color:#888;
- text-decoration:line-through;
- font-size:13px;
- margin-left:7px;
- font-weight:normal;
+ margin:13px 0;
+ font-size:14px;
 }
 
 .shop{
  display:block;
  text-align:center;
- text-decoration:none;
- color:white;
  background:linear-gradient(90deg,#9333ea,#db2777);
+ color:white;
  padding:12px;
  border-radius:9px;
+ text-decoration:none;
  font-weight:bold;
- font-size:14px;
+ font-size:13px;
 }
 
-.shop:hover{opacity:.85}
+.shop:hover{opacity:.8}
+
+#showMore{
+ display:block;
+ margin:35px auto 0;
+ padding:14px 35px;
+ border:0;
+ border-radius:30px;
+ background:#9333ea;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
 
 .empty{
  display:none;
- color:#aaa;
  text-align:center;
- padding:35px;
+ color:#aaa;
+ padding:30px;
 }
 
-.banner{
- margin:20px 7% 50px;
- padding:45px 25px;
+.promo{
+ margin:15px 6% 50px;
+ padding:50px 20px;
  text-align:center;
  border-radius:20px;
  background:linear-gradient(120deg,#4c1d95,#831843);
 }
 
-.banner h2{font-size:30px;margin-bottom:12px}
-.banner p{color:#eee;line-height:1.6}
+.promo h2{
+ font-size:32px;
+ margin-bottom:15px;
+}
 
-.banner a{
+.promo p{
+ color:#eee;
+ line-height:1.7;
+}
+
+.promo a{
  display:inline-block;
- margin-top:20px;
  background:white;
- color:#7115a9;
- padding:13px 24px;
+ color:#7e22ce;
+ padding:13px 25px;
  border-radius:30px;
  text-decoration:none;
  font-weight:bold;
+ margin-top:20px;
 }
 
 footer{
- background:#10101c;
- padding:40px 7%;
+ background:#11111d;
  text-align:center;
+ padding:40px 6%;
  color:#aaa;
  line-height:2;
- border-top:1px solid #29293b;
+ border-top:1px solid #303044;
 }
 
 footer strong{color:#c084fc}
 
-@media(max-width:650px){
- header{padding:16px 5%;flex-wrap:wrap;gap:15px}
- nav{width:100%;display:flex;gap:14px;flex-wrap:wrap}
- nav a{margin:0}
- .hero{padding:55px 6%}
+@media(max-width:600px){
+ header{padding:15px 5%}
+ nav{gap:13px}
+ nav a{font-size:12px}
+ .hero{padding:55px 5%}
  .section{padding:35px 5%}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .product img{height:145px}
- .product-info{padding:12px}
- .product h3{font-size:14px}
- .product p{font-size:12px}
- .price{font-size:17px}
- .shop{font-size:12px;padding:10px 5px}
- .section-title h2{font-size:21px}
+ .products{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+ }
+ .product img{height:140px}
+ .info{padding:11px}
+ .info h3{font-size:13px}
+ .info p{font-size:11px}
+ .shop{font-size:11px;padding:10px 4px}
+ .heading h2{font-size:21px}
+ .promo h2{font-size:25px}
 }
 </style>
 </head>
@@ -287,219 +311,464 @@ footer strong{color:#c084fc}
 
 <header>
  <div class="logo">NEXORA<span>.</span></div>
+
  <nav>
   <a href="#">Home</a>
-  <a href="#deals">Top Deals</a>
+  <a href="#products">Products</a>
   <a href="#categories">Categories</a>
+  <a href="#instagram">Instagram</a>
   <a href="#about">About</a>
  </nav>
 </header>
 
 <section class="hero">
- <div class="tag">DISCOVER • COMPARE • SHOP</div>
- <h1>Smart Shopping.<br><span>Better Choices.</span></h1>
- <p>Discover trending gadgets, fashion, accessories and useful products at exciting prices.</p>
+ <small>DISCOVER • COMPARE • SHOP</small>
+
+ <h1>Welcome to<br><span>NEXORA.</span></h1>
+
+ <p>
+ Discover fashion, gadgets, accessories and everyday essentials.
+ Find products from popular shopping platforms.
+ </p>
 
  <div class="search">
-  <input id="searchInput" type="text" placeholder="Search products...">
+  <input id="search" placeholder="Search 520+ products...">
   <button onclick="searchProducts()">Search</button>
  </div>
 </section>
 
-<section class="section" id="deals">
+<section class="stats">
+ <div><strong>520+</strong><small>Product Listings</small></div>
+ <div><strong>13</strong><small>Categories</small></div>
+ <div><strong>4</strong><small>Shopping Platforms</small></div>
+</section>
 
- <div class="section-title">
-  <h2>🔥 Today's Top Picks</h2>
-  <span>SMART SHOPPING</span>
+<section class="section" id="products">
+
+ <div class="heading">
+  <h2>🔥 Explore Products</h2>
+  <span id="count">520+ PRODUCTS</span>
  </div>
 
  <div class="categories" id="categories">
-  <button class="cat active" onclick="filterProducts('all',this)">All</button>
-  <button class="cat" onclick="filterProducts('gadgets',this)">🎧 Gadgets</button>
-  <button class="cat" onclick="filterProducts('fashion',this)">👕 Fashion</button>
-  <button class="cat" onclick="filterProducts('home',this)">🏠 Home</button>
-  <button class="cat" onclick="filterProducts('accessories',this)">⌚ Accessories</button>
+
+  <button class="cat active" data-cat="all">All Products</button>
+  <button class="cat" data-cat="girls">👗 Girls Wear</button>
+  <button class="cat" data-cat="boys">👕 Boys Wear</button>
+  <button class="cat" data-cat="shoes">👟 Shoes</button>
+  <button class="cat" data-cat="bags">👜 Bags</button>
+  <button class="cat" data-cat="watches">⌚ Watches</button>
+  <button class="cat" data-cat="jewellery">💍 Jewellery</button>
+  <button class="cat" data-cat="gadgets">🎧 Gadgets</button>
+  <button class="cat" data-cat="home">🏠 Home Decor</button>
+  <button class="cat" data-cat="beauty">💄 Beauty</button>
+  <button class="cat" data-cat="college">📚 College</button>
+  <button class="cat" data-cat="kitchen">🍳 Kitchen</button>
+  <button class="cat" data-cat="fitness">🏋️ Fitness</button>
+
  </div>
 
- <div class="products" id="productGrid"></div>
- <div class="empty" id="empty">No products found. Try another search.</div>
+ <div class="products" id="grid"></div>
+
+ <div class="empty" id="empty">
+  No products found. Try another search.
+ </div>
+
+ <button id="showMore">Show More Products ↓</button>
 
 </section>
 
-<section class="banner">
- <h2>✨ Find Your Next Favourite</h2>
- <p>Explore useful products, compare shopping options<br>and discover something new every day.</p>
- <a href="#deals">Explore Products →</a>
+<section class="promo" id="instagram">
+ <h2>✨ Follow NEXORA</h2>
+
+ <p>
+ Discover trending products, budget finds and shopping ideas.<br>
+ Follow us for new product discoveries.
+ </p>
+
+ <a href="https://www.instagram.com/" target="_blank">
+  Follow on Instagram →
+ </a>
 </section>
 
 <footer id="about">
  <h2><strong>NEXORA.</strong></h2>
+
  <p>Discover More. Shop Smarter.</p>
- <p>Product prices and availability should be checked on the seller's website.</p>
- <p>Some links may be affiliate links. We may earn a commission on qualifying purchases.</p>
- <p>Instagram: @NEXORA</p>
+
+ <p>
+ Explore fashion, gadgets, lifestyle and everyday essentials.
+ </p>
+
+ <p>
+ Some shopping links may be affiliate links. We may earn a
+ commission from qualifying purchases.
+ </p>
+
+ <p>
+ Product images are illustrative. Prices and availability
+ must be checked on the seller's website.
+ </p>
+
  <p>© 2026 NEXORA | Created with ❤️ by Nikhil</p>
 </footer>
 
 <script>
 
-const products = [
+/* PRODUCT DATABASE */
 
-{
- name:"Wireless Bluetooth Headphones",
- category:"gadgets",
- price:"₹799",
- old:"₹1,499",
- badge:"TECH PICK",
- desc:"Wireless audio accessory.",
- image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
- platform:"Amazon",
- url:"https://www.amazon.in/s?k=wireless+headphones"
+const database = {
+
+girls:{
+ label:"GIRLS DAILY WEAR",
+ image:"photo-1483985988355-763728e1935b",
+ items:[
+ "Women Casual Top","Cotton Kurti","Women Jeans",
+ "Wide Leg Jeans","Women T-Shirt","Printed Dress",
+ "Women Palazzo","Women Leggings","Ethnic Suit",
+ "Co-ord Set","Women Shirt","Casual Shorts",
+ "Women Hoodie","Women Sweatshirt","Flared Jeans",
+ "Long Kurti","Anarkali Suit","Women Night Suit",
+ "Crop Top","Women Shrug","Casual Skirt",
+ "Women Jumpsuit","Printed Kurta","Women Jacket",
+ "Women Tracksuit","Cotton Dress","Formal Top",
+ "Women Trousers","Daily Wear Suit","Casual Cardigan",
+ "Women Tank Top","Denim Jacket","Women Tunic",
+ "Summer Dress","Women Blazer","Casual Saree",
+ "Women Dupatta","Women Socks","Winter Sweater",
+ "Women Cargo Pants"
+ ]
 },
 
-{
- name:"Smart Watch",
- category:"accessories",
- price:"₹999",
- old:"₹1,999",
- badge:"POPULAR",
- desc:"Smartwatch shopping options.",
- image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
- platform:"Flipkart",
- url:"https://www.flipkart.com/search?q=smart%20watch"
+boys:{
+ label:"BOYS DAILY WEAR",
+ image:"photo-1529139574466-a303027c1d8b",
+ items:[
+ "Men Casual T-Shirt","Oversized T-Shirt","Polo T-Shirt",
+ "Men Jeans","Cargo Pants","Men Casual Shirt",
+ "Formal Shirt","Men Hoodie","Men Sweatshirt",
+ "Track Pants","Joggers","Men Shorts",
+ "Men Kurta","Casual Trousers","Denim Jacket",
+ "Men Jacket","Printed T-Shirt","Round Neck T-Shirt",
+ "Men Vest","Men Sweater","Men Blazer",
+ "Men Tracksuit","Cotton Shirt","Men Chinos",
+ "Men Pyjama","Men Night Suit","Men Waistcoat",
+ "Men Casual Pants","Winter Jacket","Sports T-Shirt",
+ "Men Polo Shirt","Men Graphic Tee","Men Raincoat",
+ "Men Ethnic Wear","Men Socks","Men Belt",
+ "Men Cap","Men Undergarments","Men Thermal Wear",
+ "Casual Co-ord Set"
+ ]
 },
 
-{
- name:"Premium Sunglasses",
- category:"fashion",
- price:"₹399",
- old:"₹799",
- badge:"STYLE",
- desc:"Explore stylish sunglasses.",
- image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600",
- platform:"Meesho",
- url:"https://www.meesho.com/search?q=sunglasses"
+shoes:{
+ label:"SHOES & FOOTWEAR",
+ image:"photo-1542291026-7eec264c27ff",
+ items:[
+ "Men Sneakers","Women Sneakers","Running Shoes",
+ "Sports Shoes","Casual Shoes","Canvas Shoes",
+ "Women Flats","Women Sandals","Men Sandals",
+ "Men Slippers","Women Heels","Formal Shoes",
+ "Loafers","Walking Shoes","Gym Shoes",
+ "White Sneakers","Black Sneakers","Ankle Boots",
+ "Chelsea Boots","Flip Flops","Ballet Flats",
+ "Wedges","Slides","Training Shoes",
+ "Basketball Shoes","Tennis Shoes","School Shoes",
+ "Daily Wear Shoes","Slip On Shoes","Party Wear Heels",
+ "Ethnic Footwear","Leather Shoes","Rain Shoes",
+ "Outdoor Shoes","Hiking Shoes","Clogs",
+ "Platform Shoes","Mules","Sports Sandals","House Slippers"
+ ]
 },
 
-{
- name:"Minimal Desk Setup",
- category:"home",
- price:"₹599",
- old:"₹999",
- badge:"ROOM DECOR",
- desc:"Ideas for your study desk.",
- image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600",
- platform:"Amazon",
- url:"https://www.amazon.in/s?k=desk+accessories"
+bags:{
+ label:"BAGS & WALLETS",
+ image:"photo-1553062407-98eeb64c6a62",
+ items:[
+ "Women Handbag","Tote Bag","Sling Bag",
+ "College Backpack","Laptop Backpack","Travel Backpack",
+ "Gym Bag","Duffel Bag","Men Wallet",
+ "Women Wallet","Travel Organizer","Mini Backpack",
+ "Office Bag","Crossbody Bag","Shoulder Bag",
+ "Clutch Bag","School Backpack","Laptop Sleeve",
+ "Messenger Bag","Shopping Tote","Makeup Pouch",
+ "Cosmetic Bag","Travel Pouch","Waist Bag",
+ "Leather Wallet","Card Holder","Document Bag",
+ "Picnic Bag","Sports Backpack","Camera Bag",
+ "Weekender Bag","Laundry Bag","Drawstring Bag",
+ "Mini Purse","Hobo Bag","Satchel Bag",
+ "Laptop Messenger Bag","Travel Kit","Sling Backpack",
+ "Storage Bag"
+ ]
 },
 
-{
- name:"Stylish Backpack",
- category:"fashion",
- price:"₹699",
- old:"₹1,299",
- badge:"COLLEGE PICK",
- desc:"Backpacks for everyday use.",
- image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600",
- platform:"Flipkart",
- url:"https://www.flipkart.com/search?q=backpack"
+watches:{
+ label:"WATCHES",
+ image:"photo-1523275335684-37898b6baf30",
+ items:[
+ "Men Analog Watch","Women Analog Watch","Digital Watch",
+ "Smart Watch","Sports Watch","Casual Watch",
+ "Minimal Watch","Leather Strap Watch","Metal Strap Watch",
+ "Chronograph Watch","Classic Watch","Fashion Watch",
+ "Fitness Watch","Square Dial Watch","Round Dial Watch",
+ "Black Dial Watch","Silver Watch","Gold Tone Watch",
+ "Mesh Strap Watch","Silicone Strap Watch",
+ "Everyday Watch","Dress Watch","Minimalist Watch",
+ "Unisex Watch","Multifunction Watch","Travel Watch",
+ "Formal Watch","Daily Wear Watch","Digital Sports Watch",
+ "Classic Leather Watch","Metal Bracelet Watch",
+ "Casual Digital Watch","Fashion Dial Watch",
+ "Analog Digital Watch","Smart Band","Fitness Band",
+ "Kids Watch","Vintage Style Watch","Slim Dial Watch",
+ "Outdoor Watch"
+ ]
 },
 
-{
- name:"Wireless Earbuds",
- category:"gadgets",
- price:"₹899",
- old:"₹1,599",
- badge:"TECH PICK",
- desc:"Explore wireless earbuds.",
- image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600",
- platform:"Amazon",
- url:"https://www.amazon.in/s?k=wireless+earbuds"
+jewellery:{
+ label:"JEWELLERY & ACCESSORIES",
+ image:"photo-1611652022419-a9419f74343d",
+ items:[
+ "Fashion Earrings","Stud Earrings","Hoop Earrings",
+ "Necklace Set","Pendant Necklace","Bracelet",
+ "Charm Bracelet","Fashion Ring","Finger Ring",
+ "Anklet","Bangles","Chain Necklace",
+ "Artificial Jewellery","Pearl Earrings","Oxidised Earrings",
+ "Hair Clips","Hair Bands","Scrunchies",
+ "Claw Clips","Fashion Belt","Sunglasses",
+ "Reading Glasses","Fashion Cap","Winter Scarf",
+ "Silk Scarf","Brooch","Pendant Set",
+ "Layered Necklace","Cuff Bracelet","Minimal Earrings",
+ "Statement Earrings","Fashion Headband","Watch Bracelet",
+ "Jewellery Organizer","Hair Pins","Fashion Chain",
+ "Waist Chain","Toe Ring","Gift Jewellery Set","Keychain"
+ ]
 },
 
-{
- name:"Classic Sneakers",
- category:"fashion",
- price:"₹999",
- old:"₹1,799",
- badge:"FASHION",
- desc:"Everyday sneaker options.",
- image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
- platform:"Myntra",
- url:"https://www.myntra.com/search?q=sneakers"
+gadgets:{
+ label:"GADGETS & ELECTRONICS",
+ image:"photo-1505740420928-5e560c06d30e",
+ items:[
+ "Bluetooth Headphones","Wireless Earbuds","Bluetooth Speaker",
+ "Power Bank","Wireless Mouse","Gaming Mouse",
+ "Keyboard","Mechanical Keyboard","Laptop Stand",
+ "Mobile Stand","Phone Holder","Fast Charging Cable",
+ "USB Hub","Laptop Sleeve","Webcam",
+ "Desk Microphone","Gaming Headset","Mobile Cover",
+ "Screen Protector","Smart LED Light","Ring Light",
+ "Tripod Stand","Phone Gimbal","USB Drive",
+ "Memory Card","Laptop Cooling Pad","WiFi Adapter",
+ "Portable Speaker","Charging Adapter","Wireless Charger",
+ "Smart Plug","Mini Projector","Computer Speakers",
+ "Gaming Controller","Laptop Backpack","Cable Organizer",
+ "Desk Fan","Bluetooth Receiver","Portable SSD","HDMI Adapter"
+ ]
 },
 
-{
- name:"Modern Table Lamp",
- category:"home",
- price:"₹499",
- old:"₹899",
- badge:"HOME PICK",
- desc:"Lighting ideas for your room.",
- image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600",
- platform:"Meesho",
- url:"https://www.meesho.com/search?q=table%20lamp"
+home:{
+ label:"HOME DECOR",
+ image:"photo-1493663284031-b7e3aefcae8e",
+ items:[
+ "Table Lamp","Wall Clock","Decorative Cushion",
+ "Bedsheet Set","Storage Organizer","Wall Art",
+ "Indoor Planter","Desk Organizer","Decorative Mirror",
+ "Room Decor","Fairy Lights","Curtains",
+ "Floor Mat","Photo Frame","Wall Shelf",
+ "Decorative Vase","Table Runner","Door Mat",
+ "Laundry Basket","Storage Basket","Sofa Cover",
+ "Pillow Cover","Blanket","Night Lamp",
+ "Wall Sticker","Artificial Plant","Flower Vase",
+ "Decorative Tray","Book Stand","Pen Holder",
+ "Table Organizer","Bathroom Mat","Clothes Hanger",
+ "Shoe Rack","Wall Hanging","Rug","Clock",
+ "Candle Holder","Decorative Lights","Storage Box"
+ ]
 },
 
-{
- name:"Mobile Accessories",
- category:"gadgets",
- price:"₹299",
- old:"₹599",
- badge:"USEFUL",
- desc:"Explore mobile accessories.",
- image:"https://images.unsplash.com/photo-1503602642458-232111445657?w=600",
- platform:"Amazon",
- url:"https://www.amazon.in/s?k=mobile+accessories"
+beauty:{
+ label:"BEAUTY & PERSONAL CARE",
+ image:"photo-1608248543803-ba4f8c70ae0b",
+ items:[
+ "Makeup Organizer","Makeup Brush Set","Cosmetic Pouch",
+ "Hair Brush","Comb Set","Hair Dryer",
+ "Hair Straightener","Hair Curler","Travel Mirror",
+ "Makeup Mirror","Nail Care Kit","Nail Art Set",
+ "Skincare Organizer","Toiletry Bag","Bath Towel",
+ "Face Towel","Headband Set","Hair Clips",
+ "Beauty Blender","Makeup Storage Box","Shower Cap",
+ "Travel Bottle Set","Manicure Set","Pedicure Set",
+ "Cotton Pads","Makeup Bag","Vanity Organizer",
+ "Hair Accessories Set","Compact Mirror","Cosmetic Holder",
+ "Bath Organizer","Soap Dispenser","Towel Set",
+ "Hair Styling Comb","Travel Makeup Kit","Brush Holder",
+ "Beauty Storage Rack","Hair Roller Set","Shower Organizer",
+ "Personal Care Kit"
+ ]
 },
 
-{
- name:"Travel Watch",
- category:"accessories",
- price:"₹799",
- old:"₹1,499",
- badge:"STYLE PICK",
- desc:"Browse everyday watches.",
- image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600",
- platform:"Flipkart",
- url:"https://www.flipkart.com/search?q=watches"
+college:{
+ label:"COLLEGE ESSENTIALS",
+ image:"photo-1498050108023-c5249f4df085",
+ items:[
+ "Notebook Set","College Backpack","Pen Set",
+ "Study Lamp","Water Bottle","Pencil Pouch",
+ "Sticky Notes","Laptop Sleeve","Desk Organizer",
+ "Scientific Calculator","Geometry Box","Highlighter Set",
+ "File Folder","Document Organizer","Study Table",
+ "Laptop Stand","Mouse Pad","Keyboard",
+ "USB Drive","Book Stand","Diary",
+ "Planner Notebook","Exam Pad","Marker Set",
+ "Whiteboard","Desk Mat","Lunch Box",
+ "Travel Mug","College Wallet","ID Card Holder",
+ "Water Bottle Bag","Study Chair","Table Clock",
+ "Cable Organizer","Book Storage","Pencil Stand",
+ "Index Cards","Flash Cards","College Tote Bag",
+ "Reading Light"
+ ]
+},
+
+kitchen:{
+ label:"KITCHEN ESSENTIALS",
+ image:"photo-1556911220-bff31c812dba",
+ items:[
+ "Lunch Box","Water Bottle","Storage Containers",
+ "Kitchen Organizer","Reusable Food Bags","Spice Rack",
+ "Cutlery Set","Chopping Board","Kitchen Tongs",
+ "Measuring Cups","Oil Dispenser","Tea Strainer",
+ "Kitchen Towels","Dish Rack","Food Storage Box",
+ "Serving Tray","Glass Set","Mug Set",
+ "Dinner Plate Set","Spoon Set","Kitchen Mat",
+ "Bottle Organizer","Fridge Organizer","Fruit Basket",
+ "Vegetable Basket","Insulated Flask","Lunch Bag",
+ "Water Jug","Storage Jar","Apron",
+ "Oven Mitts","Kitchen Scissors","Peeler",
+ "Grater","Whisk","Rolling Pin","Mixing Bowl",
+ "Ice Tray","Kitchen Shelf","Container Set"
+ ]
+},
+
+fitness:{
+ label:"FITNESS & LIFESTYLE",
+ image:"photo-1517836357463-d25dfeac3438",
+ items:[
+ "Yoga Mat","Resistance Bands","Skipping Rope",
+ "Gym Gloves","Gym Bag","Shaker Bottle",
+ "Sports Water Bottle","Fitness Band","Dumbbell",
+ "Workout Mat","Foam Roller","Sports Towel",
+ "Gym Belt","Wrist Support","Knee Support",
+ "Ankle Support","Sports Socks","Running Cap",
+ "Sports Backpack","Training Gloves","Exercise Ball",
+ "Yoga Blocks","Stretching Strap","Fitness Rope",
+ "Sports Headband","Gym Organizer","Travel Mug",
+ "Water Bottle Carrier","Sports Shorts","Workout T-Shirt",
+ "Gym Vest","Fitness Tracker","Sports Bottle",
+ "Training Mat","Cycling Gloves","Sports Sunglasses",
+ "Workout Bag","Yoga Strap","Jump Rope","Gym Accessories"
+ ]
 }
 
+};
+
+/* PLATFORM SEARCH LINKS */
+
+const platforms=[
+ {name:"Amazon",url:"https://www.amazon.in/s?k="},
+ {name:"Flipkart",url:"https://www.flipkart.com/search?q="},
+ {name:"Meesho",url:"https://www.meesho.com/search?q="},
+ {name:"Myntra",url:"https://www.myntra.com/"}
 ];
 
-let currentCategory="all";
+/* CREATE 520 PRODUCTS */
 
-function renderProducts(){
+let products=[];
 
- const grid=document.getElementById("productGrid");
- const search=document.getElementById("searchInput").value.toLowerCase();
+Object.entries(database).forEach(([category,data])=>{
 
- const filtered=products.filter(p=>{
-  const categoryMatch=currentCategory==="all" || p.category===currentCategory;
-  const searchMatch=p.name.toLowerCase().includes(search);
-  return categoryMatch && searchMatch;
+ data.items.forEach((item,index)=>{
+
+  for(let variant=1;variant<=4;variant++){
+
+   const platform=platforms[(index+variant)%platforms.length];
+
+   products.push({
+    name:item+" - Option "+variant,
+    category:category,
+    badge:data.label,
+    image:"https://images.unsplash.com/"+data.image+
+      "?auto=format&fit=crop&w=600&q=80",
+    platform:platform.name,
+    url:platform.url+encodeURIComponent(item)
+   });
+
+  }
+
  });
+
+});
+
+/* FILTER AND SEARCH */
+
+let activeCategory="all";
+let visibleLimit=40;
+
+const grid=document.getElementById("grid");
+const search=document.getElementById("search");
+
+function render(){
+
+ const term=search.value.toLowerCase();
+
+ const filtered=products.filter(product=>{
+
+  const categoryMatch=
+   activeCategory==="all" ||
+   product.category===activeCategory;
+
+  const searchMatch=
+   product.name.toLowerCase().includes(term);
+
+  return categoryMatch && searchMatch;
+
+ });
+
+ document.getElementById("count").textContent=
+ filtered.length+" PRODUCTS FOUND";
 
  grid.innerHTML="";
 
- document.getElementById("empty").style.display=
- filtered.length?"none":"block";
+ const visible=filtered.slice(0,visibleLimit);
 
- filtered.forEach(p=>{
+ visible.forEach(product=>{
 
-  const card=document.createElement("div");
+  const card=document.createElement("article");
   card.className="product";
 
   card.innerHTML=`
-   <img src="${p.image}" alt="${p.name}" loading="lazy">
-   <div class="product-info">
-    <span class="badge">${p.badge}</span>
-    <h3>${p.name}</h3>
-    <p>${p.desc}</p>
-    <div class="price">${p.price}<small>${p.old}</small></div>
-    <a class="shop" href="${p.url}" target="_blank" rel="noopener noreferrer">
-     Shop on ${p.platform} →
+
+   <img src="${product.image}"
+    alt="${product.name}" loading="lazy">
+
+   <div class="info">
+
+    <span class="badge">${product.badge}</span>
+
+    <h3>${product.name}</h3>
+
+    <p>
+     Explore shopping options and check current price
+     on the seller's website.
+    </p>
+
+    <div class="price">
+     Check latest price →
+    </div>
+
+    <a class="shop"
+     href="${product.url}"
+     target="_blank"
+     rel="noopener noreferrer">
+     Shop on ${product.platform} →
     </a>
+
    </div>
   `;
 
@@ -507,29 +776,45 @@ function renderProducts(){
 
  });
 
+ document.getElementById("empty").style.display=
+  filtered.length===0?"block":"none";
+
+ document.getElementById("showMore").style.display=
+  visibleLimit<filtered.length?"block":"none";
+
 }
 
-function filterProducts(category,button){
+document.querySelectorAll(".cat").forEach(button=>{
 
- currentCategory=category;
+ button.addEventListener("click",()=>{
 
- document.querySelectorAll(".cat").forEach(b=>{
-  b.classList.remove("active");
+  document.querySelectorAll(".cat").forEach(b=>
+   b.classList.remove("active")
+  );
+
+  button.classList.add("active");
+
+  activeCategory=button.dataset.cat;
+
+  visibleLimit=40;
+
+  render();
+
  });
 
- button.classList.add("active");
+});
 
- renderProducts();
+search.addEventListener("input",()=>{
+ visibleLimit=40;
+ render();
+});
 
-}
+document.getElementById("showMore").addEventListener("click",()=>{
+ visibleLimit+=40;
+ render();
+});
 
-function searchProducts(){
- renderProducts();
-}
-
-document.getElementById("searchInput").addEventListener("input",renderProducts);
-
-renderProducts();
+render();
 
 </script>
 
