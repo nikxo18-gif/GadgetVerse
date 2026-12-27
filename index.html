@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXORA | Shop Smarter</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#100d18;color:#fff;font-family:Arial,sans-serif}
@@ -47,6 +48,7 @@ footer strong{color:#c99aff}
 @media(max-width:500px){header{padding:17px 5%}.search{flex-direction:column}.search button{padding:14px}main{padding:28px 5%}}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -163,28 +165,43 @@ let visible=40;
 
 function makeProducts(){
  let id=1;
+
  categories.forEach((cat,ci)=>{
   cat.items.forEach((item,ii)=>{
    cat.styles.forEach((style,si)=>{
+
     let title=style+" "+item+" - "+adjectives[(ii+si)%10]+" Edition";
     let price=199+((id*137+ci*89)%4800);
-    let keyword=encodeURIComponent(item.split(" ").slice(0,3).join(" "));
+
+    // Each catalogue entry gets its own generated image prompt and seed.
+    let prompt="professional ecommerce studio product photograph of "+
+      style+" "+item+", "+cat.name+
+      ", unique product design, isolated on clean light lavender background, centered composition, realistic product photography, no text, no watermark";
+
+    let image="https://image.pollinations.ai/prompt/"+
+      encodeURIComponent(prompt)+
+      "?width=500&height=400&seed="+(ci*1000+ii*10+si+1357)+
+      "&nologo=true";
+
     products.push({
      id:id++,
      name:title,
      category:cat.name,
      price:price,
-     image:"https://loremflickr.com/500/400/"+keyword+"?lock="+(ci*1000+ii*10+si+1)
+     image:image
     });
+
    });
   });
  });
 }
+
 makeProducts();
 
 function makeFilters(){
  let box=document.getElementById("filters");
  let names=["All",...categories.map(c=>c.name)];
+
  box.innerHTML=names.map(n=>
  `<button class="${n==="All"?"active":""}" onclick="setCategory('${n}',this)">${n}</button>`
  ).join("");
@@ -192,7 +209,10 @@ function makeFilters(){
 
 function setCategory(name,button){
  activeCategory=name;
- document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+
+ document.querySelectorAll(".filters button")
+ .forEach(b=>b.classList.remove("active"));
+
  button.classList.add("active");
  visible=40;
  render();
@@ -205,6 +225,7 @@ function searchProducts(){
 
 function getFiltered(){
  let query=document.getElementById("search").value.toLowerCase().trim();
+
  return products.filter(p=>
  (activeCategory==="All"||p.category===activeCategory)&&
  (p.name.toLowerCase().includes(query)||p.category.toLowerCase().includes(query))
@@ -213,6 +234,7 @@ function getFiltered(){
 
 function storeURL(store,product){
  let q=encodeURIComponent(product);
+
  if(store==="Amazon")return "https://www.amazon.in/s?k="+q;
  if(store==="Flipkart")return "https://www.flipkart.com/search?q="+q;
  if(store==="Meesho")return "https://www.meesho.com/search?q="+q;
@@ -221,20 +243,30 @@ function storeURL(store,product){
 
 function render(){
  let list=getFiltered();
+
  document.getElementById("stats").textContent=
  "Showing "+Math.min(visible,list.length)+" of "+list.length+
  " results • "+products.length+" total catalogue entries";
+
  let grid=document.getElementById("grid");
+
  grid.innerHTML=list.slice(0,visible).map(p=>`
  <article class="card">
-  <img src="${p.image}" alt="${p.name}" loading="lazy"
-   onerror="this.onerror=null;this.src='https://placehold.co/500x400/21182d/c99aff?text=NEXORA+Product'">
+  <img
+   src="${p.image}"
+   alt="${p.name}"
+   loading="lazy"
+   onerror="this.onerror=null;this.src='https://placehold.co/500x400/21182d/c99aff?text=Image+Unavailable'">
+
   <div class="details">
    <div class="category">${p.category}</div>
    <h3>${p.name}</h3>
+
    <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
    <div class="demo">Illustrative demo price • Not a live offer</div>
+
    <div class="storetitle">SEARCH THIS PRODUCT ON:</div>
+
    <div class="stores">
     <a href="${storeURL("Amazon",p.name)}" target="_blank" rel="noopener">Amazon ↗</a>
     <a href="${storeURL("Flipkart",p.name)}" target="_blank" rel="noopener">Flipkart ↗</a>
@@ -243,6 +275,7 @@ function render(){
    </div>
   </div>
  </article>`).join("");
+
  document.getElementById("more").style.display=
  visible<list.length?"block":"none";
 }
@@ -254,8 +287,14 @@ function showMore(){
 
 function compareProduct(){
  let q=document.getElementById("compareInput").value.trim();
- if(!q){alert("Please enter a product name");return;}
+
+ if(!q){
+  alert("Please enter a product name");
+  return;
+ }
+
  let box=document.getElementById("compareLinks");
+
  box.innerHTML=["Amazon","Flipkart","Meesho","Myntra"].map(s=>
  `<a href="${storeURL(s,q)}" target="_blank" rel="noopener">${s} ↗</a>`
  ).join("");
@@ -264,5 +303,6 @@ function compareProduct(){
 makeFilters();
 render();
 </script>
+
 </body>
 </html>
