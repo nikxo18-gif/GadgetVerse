@@ -1,167 +1,490 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEXORA | Premium Shopping</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Smart Shopping</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#f6f5fa;color:#201b2d}
-header{background:#171126;color:white;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:30px;font-weight:900;color:#c49aff;letter-spacing:3px}
-nav a{color:white;text-decoration:none;margin:10px}
-.cart{padding:12px 20px;border:0;border-radius:20px;background:#a66cff;color:white}
-.hero{margin:25px auto;width:92%;padding:65px 35px;background:linear-gradient(120deg,#211532,#7643ad);color:white;border-radius:20px}
-.hero h1{font-size:42px;margin-bottom:15px}
-.hero p{margin-bottom:20px;color:#e7dcf6}
-.hero button{padding:13px 25px;border:0;border-radius:20px;cursor:pointer}
-.search{display:block;width:90%;padding:16px;margin:25px auto;border:1px solid #ddd;border-radius:12px;font-size:16px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px}
-.filters button{border:0;background:#e9defa;padding:11px 18px;border-radius:20px;cursor:pointer}
-.filters button.active{background:#6c3a9d;color:white}
-.heading{margin:30px 5% 20px}
-.grid{width:92%;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
-.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 3px 15px #0001}
-.card img{width:100%;height:210px;object-fit:cover;background:#eee}
-.info{padding:14px}
-.brand{font-size:12px;color:#888}
-.info h3{font-size:16px;margin:9px 0}
-.price{font-size:21px;font-weight:bold;color:#713caa}
-.mrp{text-decoration:line-through;color:#999;font-size:13px;margin-left:5px}
-.buttons{display:flex;gap:7px;margin-top:12px}
-.buttons button{border:0;padding:10px;border-radius:7px;cursor:pointer}
-.add{background:#201532;color:white;flex:1}
-.wish{background:#f4e5ed;color:#b43e70}
-.buy{display:block;text-align:center;background:#eee7fa;padding:11px;border-radius:8px;margin-top:9px;text-decoration:none;color:#4b267b;font-size:13px}
-.status{text-align:center;margin:20px;color:#777}
-footer{margin-top:50px;background:#171126;color:white;text-align:center;padding:40px}
-@media(max-width:600px){.hero h1{font-size:30px}header{justify-content:center}}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f6fa;
+    color:#171717;
+}
+
+header{
+    background:#111827;
+    color:white;
+    padding:20px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span{color:#a78bfa;}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+    font-size:14px;
+}
+
+.hero{
+    background:linear-gradient(120deg,#17172f,#49358a);
+    color:white;
+    padding:65px 7%;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#ddd;
+    margin-bottom:25px;
+}
+
+.search{
+    width:90%;
+    max-width:550px;
+    padding:15px;
+    border:0;
+    border-radius:30px;
+    outline:none;
+    font-size:15px;
+}
+
+.categories{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    padding:25px 10px;
+}
+
+.categories button{
+    border:0;
+    background:white;
+    padding:12px 20px;
+    border-radius:25px;
+    cursor:pointer;
+    box-shadow:0 2px 8px #ddd;
+}
+
+.categories button:hover{
+    background:#49358a;
+    color:white;
+}
+
+.section-title{
+    padding:15px 6%;
+    font-size:25px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:22px;
+    padding:20px 6%;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 15px #00000012;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 22px #00000020;
+}
+
+.card img{
+    width:100%;
+    height:210px;
+    object-fit:contain;
+    background:#fff;
+    padding:10px;
+}
+
+.info{
+    padding:15px;
+}
+
+.info h3{
+    font-size:15px;
+    min-height:38px;
+}
+
+.price{
+    font-size:20px;
+    font-weight:bold;
+    margin:12px 0;
+    color:#16a34a;
+}
+
+.store{
+    font-size:12px;
+    color:#777;
+    margin-bottom:12px;
+}
+
+.buy{
+    display:block;
+    text-align:center;
+    background:#17172f;
+    color:white;
+    padding:12px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.buy:hover{background:#49358a;}
+
+.empty{
+    text-align:center;
+    padding:40px;
+    display:none;
+}
+
+.upload{
+    background:white;
+    margin:30px 6%;
+    padding:25px;
+    border-radius:15px;
+}
+
+.upload input{
+    margin-top:15px;
+}
+
+footer{
+    background:#111827;
+    color:white;
+    padding:35px;
+    text-align:center;
+    margin-top:40px;
+}
+
+footer p{
+    color:#aaa;
+    margin-top:10px;
+    font-size:13px;
+}
+
+@media(max-width:600px){
+    .hero h1{font-size:30px;}
+    header{justify-content:center;}
+    nav{text-align:center;}
+}
 </style>
 </head>
-<body><header>
-<div class="logo">NEXORA.</div>
-<nav>
-<a href="#">Home</a>
-<a href="#shop">Shop</a>
-<a href="#footer">About</a>
-</nav>
-<button class="cart" onclick="showCart()">🛒 Cart <span id="cartCount">0</span></button>
-</header><section class="hero">
-<h1>Everything You Love.</h1>
-<p>Discover your favourite brands at one destination.</p>
-<button onclick="document.querySelector('#shop').scrollIntoView()">Explore Collection →</button>
-</section><input class="search" id="search" placeholder="🔍 Search 5000+ products, brands..." oninput="render()"><div class="filters" id="filters"></div><h2 class="heading" id="shop">✦ Discover Products</h2>
-<p class="status" id="status">Loading product catalogue...</p>
-<div class="grid" id="grid"></div><footer id="footer">
-<div class="logo">NEXORA.</div>
-<p style="margin-top:15px">Your destination for smart shopping.</p>
-<p style="margin-top:15px;font-size:12px;color:#aaa">Affiliate disclosure: We may earn commission from qualifying purchases.</p>
-</footer><script>
-let products=[];
-let category="All";
-let cart=[];
-let wishlist=[];
 
-const categories=["All","Shoes","Fashion","Bags","Watches","Electronics","Beauty","Home","Sports","Accessories"];
+<body>
 
-function safeText(s){
-return String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+<header>
+    <div class="logo">NEX<span>ORA</span></div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#import">Import Products</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Discover Your Style.</h1>
+    <p>Explore products from your favourite shopping stores.</p>
+    <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="Search shoes, watches, bags..."
+        oninput="renderProducts()"
+    >
+</section>
+
+<div class="categories">
+    <button onclick="setCategory('All')">All</button>
+    <button onclick="setCategory('Fashion')">Fashion</button>
+    <button onclick="setCategory('Shoes')">Shoes</button>
+    <button onclick="setCategory('Electronics')">Electronics</button>
+    <button onclick="setCategory('Accessories')">Accessories</button>
+    <button onclick="setCategory('Home')">Home</button>
+</div>
+
+<h2 class="section-title" id="products">Explore Products</h2>
+
+<div class="products" id="productList"></div>
+
+<div class="empty" id="empty">
+    <h2>No products found!</h2>
+    <p>Try another search.</p>
+</div>
+
+<section class="upload" id="import">
+    <h2>Import Your Product Catalogue</h2>
+    <p>Upload a CSV file containing your authorised product feed.</p>
+    <p style="font-size:13px;color:#777;margin-top:8px">
+        Columns: name, price, category, store, image, link
+    </p>
+    <input type="file" id="fileInput" accept=".csv">
+</section>
+
+<footer>
+    <h2>NEXORA</h2>
+    <p>Your destination for discovering products.</p>
+    <p>Product prices and availability may change on retailer websites.</p>
+    <p>© 2026 NEXORA. All rights reserved.</p>
+</footer>
+
+<script>
+
+let category = "All";
+
+let products = [
+
+{
+name:"Classic White Sneakers",
+price:1299,
+category:"Shoes",
+store:"Amazon",
+image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+link:"https://www.amazon.in/"
+},
+
+{
+name:"Premium Wrist Watch",
+price:1899,
+category:"Accessories",
+store:"Flipkart",
+image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+link:"https://www.flipkart.com/"
+},
+
+{
+name:"Stylish Backpack",
+price:999,
+category:"Fashion",
+store:"Meesho",
+image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+link:"https://www.meesho.com/"
+},
+
+{
+name:"Wireless Headphones",
+price:1599,
+category:"Electronics",
+store:"Amazon",
+image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+link:"https://www.amazon.in/"
+},
+
+{
+name:"Modern Sunglasses",
+price:799,
+category:"Accessories",
+store:"Flipkart",
+image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500",
+link:"https://www.flipkart.com/"
+},
+
+{
+name:"Running Shoes",
+price:1499,
+category:"Shoes",
+store:"Meesho",
+image:"https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500",
+link:"https://www.meesho.com/"
+},
+
+{
+name:"Minimal Desk Lamp",
+price:899,
+category:"Home",
+store:"Amazon",
+image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500",
+link:"https://www.amazon.in/"
+},
+
+{
+name:"Travel Backpack",
+price:1199,
+category:"Fashion",
+store:"Flipkart",
+image:"https://images.unsplash.com/photo-1622560480654-d96214fdc887?w=500",
+link:"https://www.flipkart.com/"
+},
+
+{
+name:"Smart Headphones",
+price:2199,
+category:"Electronics",
+store:"Meesho",
+image:"https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500",
+link:"https://www.meesho.com/"
+},
+
+{
+name:"Fashion Watch",
+price:999,
+category:"Accessories",
+store:"Amazon",
+image:"https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=500",
+link:"https://www.amazon.in/"
+},
+
+{
+name:"Casual Sneakers",
+price:1399,
+category:"Shoes",
+store:"Flipkart",
+image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=500",
+link:"https://www.flipkart.com/"
+},
+
+{
+name:"Home Decor Vase",
+price:699,
+category:"Home",
+store:"Meesho",
+image:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=500",
+link:"https://www.meesho.com/"
 }
 
-// Import genuine product catalogue from products.json
-async function loadProducts(){
-try{
-const response=await fetch("./products.json");
-if(!response.ok)throw new Error("products.json not found");
-const data=await response.json();
+];
 
-products=data.filter(p=>
-p.name && p.brand && Number(p.price)>0 &&
-p.image && p.url
-);
+function renderProducts(){
 
-document.getElementById("status").innerText=
-products.length+" products loaded successfully";
+    let list=document.getElementById("productList");
+    let search=document.getElementById("search").value.toLowerCase();
 
-}catch(e){
-products=[];
-document.getElementById("status").innerText=
-"Product catalogue not connected yet. Add your authorised product feed as products.json.";
-}
-renderFilters();
-render();
-}
+    list.innerHTML="";
 
-function renderFilters(){
-document.getElementById("filters").innerHTML=
-categories.map(c=>
-`<button class="${category===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`
-).join("");
+    let filtered=products.filter(p=>
+        (category==="All" || p.category===category) &&
+        p.name.toLowerCase().includes(search)
+    );
+
+    document.getElementById("empty").style.display=
+        filtered.length===0 ? "block":"none";
+
+    filtered.forEach(p=>{
+
+        let card=document.createElement("div");
+        card.className="card";
+
+        let img=document.createElement("img");
+        img.src=p.image;
+        img.alt=p.name;
+
+        let info=document.createElement("div");
+        info.className="info";
+
+        let title=document.createElement("h3");
+        title.textContent=p.name;
+
+        let price=document.createElement("div");
+        price.className="price";
+        price.textContent="₹"+Number(p.price).toLocaleString("en-IN");
+
+        let store=document.createElement("div");
+        store.className="store";
+        store.textContent="Available at "+p.store;
+
+        let buy=document.createElement("a");
+        buy.className="buy";
+        buy.href=p.link;
+        buy.target="_blank";
+        buy.rel="noopener noreferrer";
+        buy.textContent="View Product";
+
+        info.append(title,price,store,buy);
+        card.append(img,info);
+        list.appendChild(card);
+
+    });
+
 }
 
 function setCategory(c){
-category=c;
-renderFilters();
-render();
+    category=c;
+    renderProducts();
 }
 
-function render(){
-const q=document.getElementById("search").value.toLowerCase();
+document.getElementById("fileInput").addEventListener("change",function(e){
 
-const list=products.filter(p=>
-(category==="All"||p.category===category)&&
-(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q)
-);
+    let file=e.target.files[0];
+    if(!file)return;
 
-document.getElementById("status").innerText=
-"Showing "+list.length+" of "+products.length+" products";
+    let reader=new FileReader();
 
-document.getElementById("grid").innerHTML=list.map(p=>{
-const index=products.indexOf(p);
-return `
-<article class="card">
-<img src="${safeText(p.image)}"
-alt="${safeText(p.name)}"
-loading="lazy"
-onerror="this.src='https://placehold.co/500x400?text=Image+Unavailable'">
+    reader.onload=function(){
 
-<div class="info">
-<div class="brand">${safeText(p.brand)} · ${safeText(p.category)}</div>
-<h3>${safeText(p.name)}</h3>
-<span class="price">₹${Number(p.price).toLocaleString("en-IN")}</span>
-${p.mrp?`<span class="mrp">₹${Number(p.mrp).toLocaleString("en-IN")}</span>`:""}
+        let lines=reader.result.split(/\r?\n/).filter(Boolean);
+        let headers=lines.shift().split(",").map(x=>x.trim().toLowerCase());
 
-<div class="buttons">
-<button class="add" onclick="addCart(${index})">Add to Cart</button>
-<button class="wish" onclick="addWish(${index})">♥</button>
-</div>
+        let imported=[];
 
-<a class="buy" href="${safeText(p.url)}" target="_blank" rel="noopener noreferrer">
-View Product ↗
-</a>
-</div>
-</article>`;
-}).join("");
-}
+        lines.forEach(line=>{
 
-function addCart(i){
-cart.push(products[i]);
-document.getElementById("cartCount").innerText=cart.length;
-alert("Added to cart!");
-}
+            let values=line.split(",");
+            let item={};
 
-function addWish(i){
-if(!wishlist.includes(i))wishlist.push(i);
-alert("Added to wishlist ♥");
-}
+            headers.forEach((h,i)=>{
+                item[h]=(values[i]||"").trim().replace(/^"|"$/g,"");
+            });
 
-function showCart(){
-if(!cart.length)return alert("Your cart is empty!");
-alert(cart.map(p=>p.name+" - ₹"+p.price).join("\n")+
-"\nTotal: ₹"+cart.reduce((a,p)=>a+Number(p.price),0));
-}
+            if(item.name && item.image && item.link && item.price){
 
-loadProducts();
-</script></body>
+                imported.push({
+                    name:item.name,
+                    price:Number(item.price),
+                    category:item.category||"Fashion",
+                    store:item.store||"Online Store",
+                    image:item.image,
+                    link:item.link
+                });
+
+            }
+
+        });
+
+        products=imported;
+        category="All";
+        document.getElementById("search").value="";
+        renderProducts();
+
+        alert(imported.length+" products imported!");
+
+    };
+
+    reader.readAsText(file);
+
+});
+
+renderProducts();
+
+</script>
+
+</body>
 </html>
