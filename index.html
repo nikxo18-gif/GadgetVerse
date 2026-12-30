@@ -1,305 +1,167 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEXORA | Shop Smarter</title>
+<title>NEXORA | Premium Shopping</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#100d18;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 6%;background:#1b1426;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #463052;position:sticky;top:0;z-index:10}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#c99aff}
-header span{font-size:12px;color:#c4b5d4}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#39204e,#100d18,#24152f)}
-.hero h1{font-size:clamp(34px,6vw,55px);margin-bottom:12px}
-.hero h1 b{color:#c99aff}
-.hero p{color:#d0c2dd;line-height:1.7}
-.search{max-width:650px;margin:25px auto 0;display:flex;gap:10px}
-input{min-width:0;flex:1;padding:15px;border-radius:10px;background:#21182c;border:1px solid #76568f;color:white}
-button{cursor:pointer}
-.search button{border:0;border-radius:10px;padding:0 24px;background:#c18af4;font-weight:bold}
-main{padding:35px 6%}
-.heading{font-size:25px;margin-bottom:20px}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px}
-.filters button{padding:10px 15px;border-radius:25px;border:1px solid #5a416e;background:#21182c;color:white}
-.filters button.active,.filters button:hover{background:#c18af4;color:#180e22}
-.stats{color:#bba9cb;font-size:13px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.card{background:#1d1628;border:1px solid #382747;border-radius:15px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#bd84ef}
-.card img{width:100%;height:205px;object-fit:cover;background:#30213e}
-.details{padding:14px}
-.category{font-size:11px;color:#c99aff;text-transform:uppercase;letter-spacing:1px}
-.details h3{font-size:16px;margin:9px 0;min-height:38px}
-.price{color:#e1c9ff;font-weight:bold;margin:12px 0 5px}
-.demo{font-size:10px;color:#ad9bbd;margin-bottom:13px}
-.storetitle{font-size:11px;color:#c1b3ce;margin-bottom:8px}
-.stores{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.stores a{padding:9px 3px;text-align:center;text-decoration:none;border-radius:7px;background:#39264a;color:white;font-size:11px}
-.stores a:hover{background:#a86cda}
-#more{display:block;margin:30px auto;padding:14px 27px;border:0;border-radius:10px;background:#c18af4;font-weight:bold}
-.compare{padding:35px 6%;background:#21182d}
-.compare p{color:#c6b7d2;line-height:1.7;margin:12px 0}
-.comparelinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
-.comparelinks a{background:#bd84ef;color:#180e22;text-decoration:none;padding:12px 18px;border-radius:9px;font-weight:bold}
-footer{text-align:center;padding:30px 12px;color:#ac9cbb;background:#0a0810;line-height:2;font-size:13px}
-footer strong{color:#c99aff}
-@media(max-width:500px){header{padding:17px 5%}.search{flex-direction:column}.search button{padding:14px}main{padding:28px 5%}}
+body{font-family:Arial;background:#f6f5fa;color:#201b2d}
+header{background:#171126;color:white;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:900;color:#c49aff;letter-spacing:3px}
+nav a{color:white;text-decoration:none;margin:10px}
+.cart{padding:12px 20px;border:0;border-radius:20px;background:#a66cff;color:white}
+.hero{margin:25px auto;width:92%;padding:65px 35px;background:linear-gradient(120deg,#211532,#7643ad);color:white;border-radius:20px}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero p{margin-bottom:20px;color:#e7dcf6}
+.hero button{padding:13px 25px;border:0;border-radius:20px;cursor:pointer}
+.search{display:block;width:90%;padding:16px;margin:25px auto;border:1px solid #ddd;border-radius:12px;font-size:16px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px}
+.filters button{border:0;background:#e9defa;padding:11px 18px;border-radius:20px;cursor:pointer}
+.filters button.active{background:#6c3a9d;color:white}
+.heading{margin:30px 5% 20px}
+.grid{width:92%;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 3px 15px #0001}
+.card img{width:100%;height:210px;object-fit:cover;background:#eee}
+.info{padding:14px}
+.brand{font-size:12px;color:#888}
+.info h3{font-size:16px;margin:9px 0}
+.price{font-size:21px;font-weight:bold;color:#713caa}
+.mrp{text-decoration:line-through;color:#999;font-size:13px;margin-left:5px}
+.buttons{display:flex;gap:7px;margin-top:12px}
+.buttons button{border:0;padding:10px;border-radius:7px;cursor:pointer}
+.add{background:#201532;color:white;flex:1}
+.wish{background:#f4e5ed;color:#b43e70}
+.buy{display:block;text-align:center;background:#eee7fa;padding:11px;border-radius:8px;margin-top:9px;text-decoration:none;color:#4b267b;font-size:13px}
+.status{text-align:center;margin:20px;color:#777}
+footer{margin-top:50px;background:#171126;color:white;text-align:center;padding:40px}
+@media(max-width:600px){.hero h1{font-size:30px}header{justify-content:center}}
 </style>
 </head>
-<body>
-
-<header>
- <div class="logo">NEXORA</div>
- <span>DISCOVER • COMPARE • SHOP</span>
-</header>
-
-<section class="hero">
- <h1>Discover More.<br><b>Shop Smarter.</b></h1>
- <p>Explore 1,200+ catalogue entries across fashion, gadgets,<br>beauty, lifestyle and much more.</p>
- <div class="search">
-  <input id="search" placeholder="Search products..." oninput="searchProducts()">
-  <button onclick="searchProducts()">SEARCH</button>
- </div>
-</section>
-
-<main>
- <h2 class="heading">Explore Categories</h2>
- <div class="filters" id="filters"></div>
- <div class="stats" id="stats"></div>
- <div class="grid" id="grid"></div>
- <button id="more" onclick="showMore()">LOAD MORE PRODUCTS</button>
-</main>
-
-<section class="compare">
- <h2>⚡ Compare Shopping Platforms</h2>
- <p>Search the same product across shopping platforms to check their current listings and prices.</p>
- <div class="search">
-  <input id="compareInput" placeholder="Enter product name...">
-  <button onclick="compareProduct()">COMPARE</button>
- </div>
- <div class="comparelinks" id="compareLinks"></div>
- <p style="font-size:11px">Prices and availability are controlled by each shopping platform. Check the final listing before purchasing.</p>
-</section>
-
-<footer>
- <strong>NEXORA</strong><br>
- Discover More. Shop Smarter.<br>
- Created with ❤️ by Nikhil
-</footer>
-
-<script>
-const categories = [
-{name:"Girls Wear",items:["Cotton Kurti","Anarkali Dress","Floral Top","Denim Jeans","Palazzo Pants","Maxi Dress","Printed Saree","Crop Top","Co-ord Set","Ethnic Suit"],styles:["Classic","Floral","Premium","Casual","Party","Minimal","Printed","Elegant","Trendy","Everyday"]},
-{name:"Boys Wear",items:["Oversized T-Shirt","Cotton Shirt","Denim Jeans","Cargo Pants","Hoodie","Bomber Jacket","Polo T-Shirt","Track Pants","Casual Blazer","Sweatshirt"],styles:["Classic","Streetwear","Premium","Casual","Graphic","Minimal","Vintage","Slim Fit","Relaxed","Everyday"]},
-{name:"Shoes",items:["Running Shoes","White Sneakers","High Top Sneakers","Loafers","Formal Shoes","Sports Shoes","Walking Shoes","Canvas Shoes","Sandals","Training Shoes"],styles:["Classic","Sport","Urban","Premium","Lightweight","Casual","Retro","Minimal","Flex","Everyday"]},
-{name:"Bags",items:["Laptop Backpack","Travel Backpack","Sling Bag","Handbag","Tote Bag","Gym Bag","Messenger Bag","Wallet","Duffel Bag","Crossbody Bag"],styles:["Classic","Minimal","Premium","Urban","Travel","Casual","Elegant","Compact","Modern","Everyday"]},
-{name:"Watches",items:["Digital Watch","Analog Watch","Sports Watch","Minimal Watch","Leather Strap Watch","Metal Strap Watch","Chronograph Watch","Casual Watch","Smart Watch","Classic Dial Watch"],styles:["Classic","Modern","Premium","Sport","Minimal","Urban","Elegant","Retro","Everyday","Signature"]},
-{name:"Jewellery",items:["Pendant Necklace","Chain Necklace","Stud Earrings","Hoop Earrings","Bracelet","Charm Bracelet","Ring Set","Anklet","Jewellery Set","Pendant"],styles:["Classic","Minimal","Floral","Premium","Traditional","Modern","Elegant","Party","Daily Wear","Trendy"]},
-{name:"Gadgets",items:["Wireless Earbuds","Bluetooth Speaker","Gaming Mouse","Mechanical Keyboard","Phone Stand","Power Bank","USB Hub","Desk Lamp","Webcam","Wireless Charger"],styles:["Compact","Pro","Lite","Premium","Gaming","Portable","Smart","Ultra","Essential","Plus"]},
-{name:"Beauty",items:["Face Wash","Moisturizer","Sunscreen","Lip Balm","Body Lotion","Hair Serum","Face Mask","Shampoo","Conditioner","Makeup Brush Set"],styles:["Daily Care","Hydrating","Gentle","Classic","Premium","Fresh","Glow","Essential","Soft","Complete"]},
-{name:"Home Decor",items:["Table Lamp","Wall Clock","Photo Frame","Decor Vase","Cushion Cover","Wall Shelf","Planter Pot","Desk Organizer","Rug","Decor Mirror"],styles:["Modern","Minimal","Boho","Classic","Premium","Rustic","Elegant","Nordic","Artistic","Contemporary"]},
-{name:"Kitchen",items:["Storage Container","Water Bottle","Lunch Box","Spice Rack","Kitchen Organizer","Mixing Bowl","Tea Kettle","Cutlery Set","Oil Dispenser","Food Storage Jar"],styles:["Stainless Steel","Compact","Premium","Modern","Classic","Smart","Space Saving","Daily Use","Elegant","Multi Purpose"]},
-{name:"Fitness",items:["Yoga Mat","Resistance Band","Skipping Rope","Gym Gloves","Water Shaker","Sports Bottle","Yoga Block","Gym Bag","Training Towel","Exercise Mat"],styles:["Pro","Flex","Lightweight","Premium","Training","Comfort","Active","Essential","Performance","Everyday"]},
-{name:"College Essentials",items:["Laptop Sleeve","Notebook Set","Pen Set","Study Lamp","Backpack","Water Bottle","Desk Organizer","Pencil Pouch","Laptop Stand","Planner"],styles:["Minimal","Premium","Compact","Classic","Smart","Study","Modern","Portable","Essential","Everyday"]}
-];
-
-/* Category-specific real photo URLs from Unsplash CDN.
-   Multiple photos are provided for each category. */
-
-const photos = {
-"Girls Wear":[
-"photo-1483985988355-763728e1935b",
-"photo-1529139574466-a303027c1d8b",
-"photo-1490481651871-ab68de25d43d",
-"photo-1515886657613-9f3515b0c78f",
-"photo-1485968579580-b6d095142e6e"
-],
-"Boys Wear":[
-"photo-1521572163474-6864f9cf17ab",
-"photo-1516257984-b1b4d707412e",
-"photo-1523398002811-999ca8dec234",
-"photo-1618354691373-d851c5c3a990",
-"photo-1512436991641-6745cdb1723f"
-],
-"Shoes":[
-"photo-1542291026-7eec264c27ff",
-"photo-1549298916-b41d501d3772",
-"photo-1460353581641-37baddab0fa2",
-"photo-1495555961986-6d4c1ecb7be3",
-"photo-1600185365483-26d7a4cc7519"
-],
-"Bags":[
-"photo-1553062407-98eeb64c6a62",
-"photo-1584917865442-de89df76afd3",
-"photo-1548036328-c9fa89d128fa",
-"photo-1590874103328-eac38a683ce7",
-"photo-1622560480654-d96214fdc887"
-],
-"Watches":[
-"photo-1523275335684-37898b6baf30",
-"photo-1524592094714-0f0654e20314",
-"photo-1524805444758-089113d48a6d",
-"photo-1434056886845-dac89ffe9b56",
-"photo-1508685096489-7aacd43bd3b1"
-],
-"Jewellery":[
-"photo-1617038220319-276d3cfab638",
-"photo-1515562141207-7a88fb7ce338",
-"photo-1611652022419-a9419f74343d",
-"photo-1605100804763-247f67b3557e",
-"photo-1535632066927-ab7c9ab60908"
-],
-"Gadgets":[
-"photo-1505740420928-5e560c06d30e",
-"photo-1590658268037-6bf12165a8df",
-"photo-1608043152269-423dbba4e7e1",
-"photo-1527864550417-7fd91fc51a46",
-"photo-1519389950473-47ba0277781c"
-],
-"Beauty":[
-"photo-1596462502278-27bfdc403348",
-"photo-1608248543803-ba4f8c70ae0b",
-"photo-1601049541289-9b1b7bbbfe19",
-"photo-1598440947619-2c35fc9aa908",
-"photo-1611930022073-b7a4ba5fcccd"
-],
-"Home Decor":[
-"photo-1616486338812-3dadae4b4ace",
-"photo-1600210492486-724fe5c67fb0",
-"photo-1618221195710-dd6b41faaea6",
-"photo-1600607687939-ce8a6c25118c",
-"photo-1616486029423-aaa4789e8c9a"
-],
-"Kitchen":[
-"photo-1556911220-bff31c812dba",
-"photo-1556911261-6bd341186b2f",
-"photo-1556909114-f6e7ad7d3136",
-"photo-1556912172-45b7abe8b7e1",
-"photo-1556911220-e15b29be8c8f"
-],
-"Fitness":[
-"photo-1517836357463-d25dfeac3438",
-"photo-1518611012118-696072aa579a",
-"photo-1534438327276-14e5300c3a48",
-"photo-1571019613454-1cb2f99b2d8b",
-"photo-1546483875-ad9014c88eba"
-],
-"College Essentials":[
-"photo-1501504905252-473c47e087f8",
-"photo-1519682337058-a94d519337bc",
-"photo-1455390582262-044cdead277a",
-"photo-1498050108023-c5249f4df085",
-"photo-1517842645767-c639042777db"
-]
-};
-
-const adjectives=["Urban","Classic","Modern","Premium","Smart","Elegant","Trendy","Essential","Signature","Everyday"];
-
+<body><header>
+<div class="logo">NEXORA.</div>
+<nav>
+<a href="#">Home</a>
+<a href="#shop">Shop</a>
+<a href="#footer">About</a>
+</nav>
+<button class="cart" onclick="showCart()">🛒 Cart <span id="cartCount">0</span></button>
+</header><section class="hero">
+<h1>Everything You Love.</h1>
+<p>Discover your favourite brands at one destination.</p>
+<button onclick="document.querySelector('#shop').scrollIntoView()">Explore Collection →</button>
+</section><input class="search" id="search" placeholder="🔍 Search 5000+ products, brands..." oninput="render()"><div class="filters" id="filters"></div><h2 class="heading" id="shop">✦ Discover Products</h2>
+<p class="status" id="status">Loading product catalogue...</p>
+<div class="grid" id="grid"></div><footer id="footer">
+<div class="logo">NEXORA.</div>
+<p style="margin-top:15px">Your destination for smart shopping.</p>
+<p style="margin-top:15px;font-size:12px;color:#aaa">Affiliate disclosure: We may earn commission from qualifying purchases.</p>
+</footer><script>
 let products=[];
-let activeCategory="All";
-let visible=40;
+let category="All";
+let cart=[];
+let wishlist=[];
 
-function makeProducts(){
- let id=1;
- categories.forEach((cat,ci)=>{
-  cat.items.forEach((item,ii)=>{
-   cat.styles.forEach((style,si)=>{
-    let title=style+" "+item+" - "+adjectives[(ii+si)%10]+" Edition";
-    let price=199+((id*137+ci*89)%4800);
+const categories=["All","Shoes","Fashion","Bags","Watches","Electronics","Beauty","Home","Sports","Accessories"];
 
-    let photoList=photos[cat.name];
-    let photo=photoList[(ii+si)%photoList.length];
-
-    products.push({
-     id:id++,
-     name:title,
-     category:cat.name,
-     price:price,
-     image:"https://images.unsplash.com/"+photo+"?auto=format&fit=crop&w=600&q=80"
-    });
-   });
-  });
- });
+function safeText(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
 
-makeProducts();
+// Import genuine product catalogue from products.json
+async function loadProducts(){
+try{
+const response=await fetch("./products.json");
+if(!response.ok)throw new Error("products.json not found");
+const data=await response.json();
 
-function makeFilters(){
- let box=document.getElementById("filters");
- let names=["All",...categories.map(c=>c.name)];
- box.innerHTML=names.map(n=>
- `<button class="${n==="All"?"active":""}" onclick="setCategory('${n}',this)">${n}</button>`
- ).join("");
+products=data.filter(p=>
+p.name && p.brand && Number(p.price)>0 &&
+p.image && p.url
+);
+
+document.getElementById("status").innerText=
+products.length+" products loaded successfully";
+
+}catch(e){
+products=[];
+document.getElementById("status").innerText=
+"Product catalogue not connected yet. Add your authorised product feed as products.json.";
+}
+renderFilters();
+render();
 }
 
-function setCategory(name,button){
- activeCategory=name;
- document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- visible=40;
- render();
+function renderFilters(){
+document.getElementById("filters").innerHTML=
+categories.map(c=>
+`<button class="${category===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`
+).join("");
 }
 
-function searchProducts(){visible=40;render();}
-
-function getFiltered(){
- let query=document.getElementById("search").value.toLowerCase().trim();
- return products.filter(p=>
- (activeCategory==="All"||p.category===activeCategory)&&
- (p.name.toLowerCase().includes(query)||p.category.toLowerCase().includes(query))
- );
-}
-
-function storeURL(store,product){
- let q=encodeURIComponent(product);
- if(store==="Amazon")return "https://www.amazon.in/s?k="+q;
- if(store==="Flipkart")return "https://www.flipkart.com/search?q="+q;
- if(store==="Meesho")return "https://www.meesho.com/search?q="+q;
- return "https://www.myntra.com/"+q.replace(/%20/g,"-");
+function setCategory(c){
+category=c;
+renderFilters();
+render();
 }
 
 function render(){
- let list=getFiltered();
- document.getElementById("stats").textContent=
- "Showing "+Math.min(visible,list.length)+" of "+list.length+
- " results • "+products.length+" total catalogue entries";
+const q=document.getElementById("search").value.toLowerCase();
 
- document.getElementById("grid").innerHTML=list.slice(0,visible).map(p=>`
- <article class="card">
-  <img src="${p.image}" alt="${p.name}" loading="lazy"
-   onerror="this.onerror=null;this.src='https://placehold.co/500x400/21182d/c99aff?text=Product+Photo'">
-  <div class="details">
-   <div class="category">${p.category}</div>
-   <h3>${p.name}</h3>
-   <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
-   <div class="demo">Illustrative demo price • Not a live offer</div>
-   <div class="storetitle">SEARCH THIS PRODUCT ON:</div>
-   <div class="stores">
-    <a href="${storeURL("Amazon",p.name)}" target="_blank">Amazon ↗</a>
-    <a href="${storeURL("Flipkart",p.name)}" target="_blank">Flipkart ↗</a>
-    <a href="${storeURL("Meesho",p.name)}" target="_blank">Meesho ↗</a>
-    <a href="${storeURL("Myntra",p.name)}" target="_blank">Myntra ↗</a>
-   </div>
-  </div>
- </article>`).join("");
+const list=products.filter(p=>
+(category==="All"||p.category===category)&&
+(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q)
+);
 
- document.getElementById("more").style.display=visible<list.length?"block":"none";
+document.getElementById("status").innerText=
+"Showing "+list.length+" of "+products.length+" products";
+
+document.getElementById("grid").innerHTML=list.map(p=>{
+const index=products.indexOf(p);
+return `
+<article class="card">
+<img src="${safeText(p.image)}"
+alt="${safeText(p.name)}"
+loading="lazy"
+onerror="this.src='https://placehold.co/500x400?text=Image+Unavailable'">
+
+<div class="info">
+<div class="brand">${safeText(p.brand)} · ${safeText(p.category)}</div>
+<h3>${safeText(p.name)}</h3>
+<span class="price">₹${Number(p.price).toLocaleString("en-IN")}</span>
+${p.mrp?`<span class="mrp">₹${Number(p.mrp).toLocaleString("en-IN")}</span>`:""}
+
+<div class="buttons">
+<button class="add" onclick="addCart(${index})">Add to Cart</button>
+<button class="wish" onclick="addWish(${index})">♥</button>
+</div>
+
+<a class="buy" href="${safeText(p.url)}" target="_blank" rel="noopener noreferrer">
+View Product ↗
+</a>
+</div>
+</article>`;
+}).join("");
 }
 
-function showMore(){visible+=40;render();}
-
-function compareProduct(){
- let q=document.getElementById("compareInput").value.trim();
- if(!q){alert("Please enter a product name");return;}
- document.getElementById("compareLinks").innerHTML=
- ["Amazon","Flipkart","Meesho","Myntra"].map(s=>
- `<a href="${storeURL(s,q)}" target="_blank">${s} ↗</a>`
- ).join("");
+function addCart(i){
+cart.push(products[i]);
+document.getElementById("cartCount").innerText=cart.length;
+alert("Added to cart!");
 }
 
-makeFilters();
-render();
-</script>
-</body>
+function addWish(i){
+if(!wishlist.includes(i))wishlist.push(i);
+alert("Added to wishlist ♥");
+}
+
+function showCart(){
+if(!cart.length)return alert("Your cart is empty!");
+alert(cart.map(p=>p.name+" - ₹"+p.price).join("\n")+
+"\nTotal: ₹"+cart.reduce((a,p)=>a+Number(p.price),0));
+}
+
+loadProducts();
+</script></body>
 </html>
